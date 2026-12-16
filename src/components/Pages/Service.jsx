@@ -1,4 +1,4 @@
-import ServiceArea from "../ServiceArea"
+
 import Addservices from "../Addservices"
 
 
@@ -7,7 +7,7 @@ const Service = () => {
       <div>
           
       <Addservices/>
-      <ServiceArea/>
+      
     </div>
   )
 }

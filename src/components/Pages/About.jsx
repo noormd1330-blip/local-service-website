@@ -17,7 +17,7 @@ const About = () => {
     {
       icon: "mdi:account-group-outline",
       title: "Local Professionals",
-      description: "Explore service providers for your everyday needs.",
+      description: "Explovre service providers for your everyday needs.",
     },
     {
       icon: "mdi:calendar-check-outline",

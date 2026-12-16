@@ -1,154 +1,379 @@
+
+import { useState } from "react";
 import { Icon } from "@iconify/react";
+import { Link } from "react-router-dom";
 
-const Addservices = () => {
+const services = [
+  {
+    name: "Salon & Beauty",
+    description: "Haircut, Facial, Makeup & more",
+    rating: "4.8",
+    bookings: "12k+",
+    image:
+      "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800",
+    icon: "mdi:content-cut",
+  },
+  {
+    name: "Electrician",
+    description: "Repairs, Installation & more",
+    rating: "4.7",
+    bookings: "8k+",
+    image:
+      "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800",
+    icon: "mdi:lightning-bolt",
+  },
+  {
+    name: "Plumber",
+    description: "Leak Fixing, Installation & more",
+    rating: "4.8",
+    bookings: "9k+",
+    image:
+      "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=800",
+    icon: "mdi:water",
+  },
+  {
+    name: "Home Cleaning",
+    description: "Deep Cleaning & more",
+    rating: "4.7",
+    bookings: "7k+",
+    image:
+      "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800",
+    icon: "mdi:broom",
+  },
+  {
+    name: "AC Repair",
+    description: "AC Service & Repair",
+    rating: "4.8",
+    bookings: "6k+",
+    image:
+      "https://i.pinimg.com/736x/74/f1/65/74f1650e587498bc315a4ab752e1d559.jpg",
+    icon: "mdi:snowflake",
+  },
+  {
+    name: "Carpentry",
+    description: "Furniture, Repair & more",
+    rating: "4.7",
+    bookings: "5k+",
+    image:
+      "https://images.unsplash.com/photo-1601058268499-e52658b8bb88?w=800",
+    icon: "mdi:hammer",
+  },
+  {
+    name: "Cooking Services",
+    description: "Home Chef & Catering",
+    rating: "4.8",
+    bookings: "4k+",
+    image:
+      "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=800",
+    icon: "mdi:chef-hat",
+  },
+  {
+    name: "Other Services",
+    description: "Pest Control, Driver & more",
+    rating: "4.6",
+    bookings: "3k+",
+    image:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4XFUuRoGmek4o-LySZGitHU_uMUP7eDibQ5nDYVyAMA&s=10",
+    icon: "mdi:dots-horizontal",
+  },
+];
+
+const Service = () => {
+  const [search, setSearch] = useState("");
+  const [location, setLocation] = useState("Kolkata");
+
+  const filteredServices = services.filter((service) =>
+    service.name.toLowerCase().includes(search.toLowerCase())
+  );
+
   return (
-    <div className="flex justify-center p-3 sm:p-6">
-      <div className="w-full max-w-2xl rounded-2xl border border-amber-400 bg-white p-4 sm:p-6 lg:p-8">
-        <div className="flex items-center">
-          <div className="bg-amber-400 text-black font-bold w-10 h-10 flex items-center justify-center text-2xl rounded-full">
-            1
-          </div>
+    <div className="min-h-screen w-full overflow-hidden bg-[#10100F] text-white">
 
-          <div className="h-px w-4 bg-amber-400 sm:w-10"></div>
-          <div className="h-px flex-1 bg-gray-400"></div>
+      {/* HERO SECTION */}
+      
+{/* HERO SECTION */}
+<section
+  className="relative min-h-10 w-full border-b border-amber-400/30 bg-cover bg-center bg-no-repeat md:min-h-10"
+  style={{
+    backgroundImage: `url('${import.meta.env.BASE_URL}Service.png')`,
+  }}
+>
+  {/* Dark overlay */}
+  <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/30 to-transparent" />
 
-          <div className="bg-amber-400 text-black font-bold w-10 h-10 flex items-center justify-center text- rounded-full">
-            2
-          </div>
+  {/* Content */}
+  <div className="relative z-10 mx-auto flex min-h-112.5max-w-7xl items-center px-5 py-12 md:min-h-125 md:px-10">
 
-          <div className="h-px flex-1 bg-gray-400"></div>
+    <div className="w-full max-w-xl">
 
-          <div className="bg-amber-400 text-black font-bold w-10 h-10 flex items-center justify-center  rounded-full">
-            3
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3 p-3 sm:gap-5 sm:p-5">
-          <Icon
-            className="h-12 w-12 shrink-0 rounded-full bg-amber-100 py-2 sm:h-15 sm:w-15"
-            icon="emojione:hammer-and-wrench"
-          />
-          <div>
-            <h1 className="text-xl font-bold sm:text-2xl">Add your Services</h1>
-            <p className="text-gray-500 text-sm font-semibold font-serif">
-              Provide details about service your offer
-            </p>
-          </div>
-        </div>
-        <form action="">
-          <div className="flex flex-col">
-            <label className="py-2" htmlFor="">
-              Service Name <span className="text-red-500 font-bold">*</span>
-            </label>
-            <input
-              className="w-full rounded-md border border-gray-400 px-3 py-2 text-sm"
-              type="text"
-              placeholder=" e.g. Home Cleaning, AC Repair, etc."
-            />
-
-            <label className="py-2" htmlFor="">
-              Price <span className="text-red-500 font-bold">*</span>
-            </label>
-            <input
-              className="w-full rounded-md border border-gray-400 px-3 py-2 text-sm"
-              type="text"
-              placeholder=" ₹ 0"
-            />
-
-            <label className="py-2" htmlFor="">
-              Duration <span className="text-red-500 font-bold">*</span>
-            </label>
-            <div className="relative">
-              <span className="icon-[mdi--clock-outline] absolute left-3 top-1/2 -translate-y-1/2 text-sm text-gray-400"></span>
-
-              <select
-                className="w-full appearance-none rounded-md border border-gray-200 bg-white py-2 pl-9 pr-8 text-xs text-gray-500 outline-none focus:border-amber-400"
-                defaultValue=""
-              >
-                <option value="" disabled>
-                  Select duration
-                </option>
-                <option value="30">30 minutes</option>
-                <option value="60">1 hour</option>
-                <option value="120">2 hours</option>
-                <option value="180">3 hours</option>
-              </select>
-
-              <span className="icon-[mdi--chevron-down] pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-gray-400"></span>
-            </div>
-
-            <div className="w-full">
-              <label className="mb-2 py-2 block font-semibold text-gray-800">
-                Service Mode <span className="text-red-500">*</span>
-              </label>
-
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {/* At Your Location */}
-                <label className="flex cursor-pointer items-start gap-2 rounded-md border border-amber-400 bg-amber-50 px-2 py-3">
-                  <Icon
-                    icon="mdi:home"
-                    className="mt-0.5 text-2xl text-amber-600"
-                  />
-
-                  <div>
-                    <p className="text-xs font-medium text-gray-800">
-                      At Your Location
-                    </p>
-                    <p className="mt-1 text-xs text-gray-500">
-                      I will come to your place
-                    </p>
-                  </div>
-                </label>
-
-                {/* At My Shop */}
-                <label className="flex cursor-pointer items-start gap-2 rounded-md border border-gray-200 bg-white px-2 py-3">
-                  <Icon
-                    icon="mdi:store-outline"
-                    className="mt-0.5 text-sm text-gray-400"
-                  />
-
-                  <div>
-                    <p className="text-xs font-medium text-gray-800">
-                      At My Shop
-                    </p>
-                    <p className="mt-1 text-xs text-gray-500">
-                      Customer will come to my shop
-                    </p>
-                  </div>
-                </label>
-              </div>
-            </div>
-          </div>
-          <div className="mt-5 flex items-center gap-2 rounded-md border border-amber-100 bg-amber-50 px-2 py-3">
-            <Icon icon="mdi:information" className="text-2xl text-amber-500" />
-
-            <p className="text-xs text-gray-500">
-              You can add multiple services later from your profile.
-            </p>
-          </div>
-          <button
-            type="button"
-            className="mt-4 flex w-full items-center active:scale-95 cursor-pointer justify-center gap-2 rounded-md bg-amber-400 px-4 py-2.5 text-xs font-semibold text-black transition-colors hover:bg-amber-500"
-          >
-            Save &amp; Continue
-            <span className="icon-[mdi--arrow-right] text-sm"></span>
-          </button>
-          <div className="mt-5 flex items-center gap-2">
-            <div className="h-px flex-1 bg-gray-100"></div>
-
-            <p className="text-center text-xs text-gray-500">
-              Need Help?
-              <a href="#" className="ml-1 font-medium text-amber-600">
-                Contact Support
-              </a>
-            </p>
-
-            <div className="h-px flex-1 bg-gray-100"></div>
-          </div>
-        </form>
+      <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-amber-400/20 px-4 py-2 text-sm text-amber-400">
+        <Icon icon="mdi:lightning-bolt" />
+        Smart Services
       </div>
+
+      <h1 className="text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
+        <i>Find & Book Smart Services</i>
+        <span className="block text-amber-400">
+          Near You
+        </span>
+      </h1>
+
+      <p className="mt-4 max-w-lg text-gray-200">
+        From salon to home services, get the best professionals
+        at your doorstep. Book now, relax later!
+      </p>
+
+      {/* SEARCH BAR */}
+      <div className="mt-7 flex max-w-xl flex-col gap-2 rounded-2xl bg-white p-2 sm:flex-row sm:items-center">
+
+        <div className="flex flex-1 items-center gap-3 px-3">
+          <Icon
+            icon="mdi:magnify"
+            className="text-2xl text-gray-500"
+          />
+
+          <input
+            type="text"
+            placeholder="Search for services..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="w-full bg-transparent py-3 text-black outline-none"
+          />
+        </div>
+
+        <div className="flex items-center gap-2 border-t border-gray-200 px-3 sm:border-l sm:border-t-0">
+          <Icon
+            icon="mdi:map-marker"
+            className="text-xl text-amber-500"
+          />
+
+          <select
+            value={location}
+            onChange={(e) => setLocation(e.target.value)}
+            className="w-full bg-transparent py-3 text-sm font-semibold text-black outline-none"
+          >
+            <option value="Kolkata">Kolkata</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Bangalore">Bangalore</option>
+          </select>
+        </div>
+
+        <button className="rounded-xl bg-amber-400 px-8 py-3 font-bold text-black hover:bg-amber-300">
+          Search
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+      {/* SERVICES SECTION */}
+      <section className="mx-auto max-w-362.5 px-5 py-10 md:px-10">
+
+        <div className="mb-8 text-center">
+          <div className="mx-auto mb-2 h-1 w-20 rounded-full bg-amber-400" />
+
+          <h2 className="text-3xl font-bold sm:text-4xl">
+           <i> Our Smart Services</i>
+          </h2>
+
+          <p className="mt-2 text-gray-400">
+            Choose from a wide range of professional services
+          </p>
+        </div>
+
+        {/* SERVICE CARDS */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+          {filteredServices.map((service, index) => (
+            <div
+              key={index}
+              className="group overflow-hidden rounded-2xl border border-amber-400/20 bg-[#1B1B19] transition duration-300 hover:-translate-y-1 hover:border-amber-400"
+            >
+
+              {/* CARD IMAGE */}
+              <div className="relative h-40 overflow-hidden">
+
+                <img
+                  src={service.image}
+                  alt={service.name}
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
+                />
+
+                <div className="absolute inset-0 bg-linear-to-t from-black via-black/20 to-transparent" />
+
+                <div className="absolute bottom-3 left-3 flex h-11 w-11 items-center justify-center rounded-full bg-amber-400 text-2xl text-black">
+                  <Icon icon={service.icon} />
+                </div>
+
+              </div>
+
+              {/* CARD CONTENT */}
+              <div className="p-4">
+
+                <h3 className="text-xl font-bold">
+                  {service.name}
+                </h3>
+
+                <div className="mt-2 flex items-center gap-2 text-sm">
+                  <Icon
+                    icon="mdi:star"
+                    className="text-lg text-amber-400"
+                  />
+
+                  <span>{service.rating}</span>
+
+                  <span className="text-gray-400">
+                    ({service.bookings} bookings)
+                  </span>
+                </div>
+
+                <p className="mt-2 text-sm text-gray-400">
+                  {service.description}
+                </p>
+
+                <div className="mt-4 flex items-center justify-between gap-2">
+
+                  <Link
+                    to="/login"
+                    className="flex items-center gap-2 rounded-full bg-amber-400 px-4 py-2 text-sm font-bold text-black transition hover:bg-amber-300"
+                  >
+                    <Icon icon="mdi:calendar-check" />
+                    Book Now
+                    <Icon icon="mdi:arrow-right" />
+                  </Link>
+
+                  <div className="flex items-center gap-1 text-xs font-semibold text-amber-400">
+                    <Icon icon="mdi:home" className="text-lg" />
+                    Home Service 
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          ))}
+
+        </div>
+
+        {filteredServices.length === 0 && (
+          <p className="py-12 text-center text-gray-400">
+            No services found. Try another search.
+          </p>
+        )}
+
+      </section>
+
+      {/* ADD YOUR SERVICES BANNER */}
+      <section className="mx-auto max-w-362.5 px-5 pb-10 md:px-10">
+
+        <div className="flex flex-col items-center justify-between gap-6 rounded-3xl border border-amber-400/30 bg-linear-to-r from-[#332309] via-[#A56E0C] to-amber-400 p-6 md:flex-row md:px-10">
+
+          <div className="flex items-center gap-4">
+
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-amber-400 text-4xl text-black">
+              <Icon icon="mdi:plus" />
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-extrabold text-white sm:text-3xl">
+                Add Your Services
+              </h2>
+
+              <p className="mt-1 text-sm text-gray-100">
+                Are you a professional? Get more clients by adding
+                your services on Sonext.
+              </p>
+            </div>
+
+          </div>
+
+          <Link
+            to="/ForBusiness"
+            className="flex shrink-0 items-center gap-3 rounded-xl bg-amber-400 px-6 py-4 font-bold text-black shadow-lg transition hover:bg-white"
+          >
+            Register as Professional
+            <Icon icon="mdi:arrow-right" className="text-xl" />
+          </Link>
+
+        </div>
+
+      </section>
+
+      {/* HOW IT WORKS */}
+      <section className="mx-auto max-w-362.5 px-5 pb-12 md:px-10">
+
+        <div className="mb-10 text-center">
+          <div className="mx-auto mb-3 h-1 w-20 rounded-full bg-amber-400" />
+
+          <h2 className="text-3xl font-bold sm:text-4xl">
+            How It Works
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+
+          {[
+            {
+              number: "01",
+              icon: "mdi:magnify",
+              title: "Search Service",
+              desc: "Find the service you need near your location.",
+            },
+            {
+              number: "02",
+              icon: "mdi:calendar-month",
+              title: "Book Appointment",
+              desc: "Choose a time slot and book instantly.",
+            },
+            {
+              number: "03",
+              icon: "mdi:check-circle",
+              title: "Get It Done",
+              desc: "Our professionals will reach you or you visit.",
+            },
+            {
+              number: "04",
+              icon: "mdi:emoticon-happy-outline",
+              title: "Enjoy the Service",
+              desc: "Relax and enjoy top-quality service.",
+            },
+          ].map((step) => (
+            <div
+              key={step.number}
+              className="flex items-start gap-4"
+            >
+
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber-400 font-bold text-black">
+                {step.number}
+              </div>
+
+              <div>
+                <Icon
+                  icon={step.icon}
+                  className="mb-2 text-3xl text-amber-400"
+                />
+
+                <h3 className="font-bold text-white">
+                  {step.title}
+                </h3>
+
+                <p className="mt-1 text-sm text-gray-400">
+                  {step.desc}
+                </p>
+              </div>
+
+            </div>
+          ))}
+
+        </div>
+
+      </section>
+
     </div>
   );
 };
 
-export default Addservices;
+export default Service;

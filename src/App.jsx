@@ -10,6 +10,7 @@ import Bookings from "./components/Pages/Bookings";
 import Contact from "./components/Pages/Contact";
 import Login from "./components/Pages/Login"
 import Register from "./components/Pages/Register"
+import ForBusiness from "./components/ForBusiness";
 
 const App = () => {
   return (
@@ -26,6 +27,7 @@ const App = () => {
         <Route path="/contact" element={<Contact />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/forbusiness" element={<ForBusiness />} />
       </Routes>
       <Footer/>
       </div>

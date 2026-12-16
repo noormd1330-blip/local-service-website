@@ -122,6 +122,9 @@ const ProfessionalRegistration = () => {
                 <option value="cleaner">Cleaner</option>
                 <option value="chef">Chef</option>
                 <option value="carpenter">Carpenter</option>
+                <option value="teacher">Teacher</option>
+                <option value="barber">Barber</option>
+                <option value="other">Others</option>
               </select>
 
               {/* Right arrow */}
