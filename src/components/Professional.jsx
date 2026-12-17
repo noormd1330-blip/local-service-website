@@ -21,7 +21,7 @@ const Professional = () => {
       <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:gap-6">
         {Cards.map((items, i) => {
           return <div key={i} className="flex flex-col items-center gap-3 overflow-hidden rounded-2xl border border-amber-400 p-4 sm:p-5 lg:gap-4 lg:p-6">
-              <img src={items.images} alt="Professional Experts" className="h-48 w-full rounded-2xl object-cover transition-transform duration-500 hover:scale-105 sm:h-56" />
+              <img src={items.images} alt="Professional Experts" className="h-48 w-full cursor-pointer rounded-2xl object-cover transition-transform duration-500 hover:scale-105 sm:h-56" />
             <h1 className="text-center text-xl font-bold sm:text-2xl">{items.Headings}</h1>
             <span className="flex items-center gap-2 text-xl sm:text-2xl"> <Icon className="text-amber-400" icon="at-icons:star" />{items.Ratings}</span>
             <p className="text-center text-base font-semibold text-gray-500 sm:text-lg">{items.services}</p>

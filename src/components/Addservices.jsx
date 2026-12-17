@@ -3,78 +3,117 @@ import { useState } from "react";
 import { Icon } from "@iconify/react";
 import { Link } from "react-router-dom";
 
+
 const services = [
   {
     name: "Salon & Beauty",
+    slug: "salon",
     description: "Haircut, Facial, Makeup & more",
     rating: "4.8",
     bookings: "12k+",
     image:
       "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800",
     icon: "mdi:content-cut",
+
+    availability: "Booking Available",
+    slots: "4 slots available",
+
+    bookingOptions: [
+      {
+        name: "Book at Salon",
+        icon: "mdi:store",
+        link: "/salon-booking?mode=salon",
+      },
+      {
+        name: "Book at Home",
+        icon: "mdi:home",
+        link: "/salon-booking?mode=home",
+      },
+    ],
   },
   {
     name: "Electrician",
+    slug: "electrician",
     description: "Repairs, Installation & more",
     rating: "4.7",
     bookings: "8k+",
     image:
       "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800",
     icon: "mdi:lightning-bolt",
+    availability: "Booking Available",
+    slots: "Available today",
   },
   {
     name: "Plumber",
+    slug: "plumber",
     description: "Leak Fixing, Installation & more",
     rating: "4.8",
     bookings: "9k+",
     image:
       "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=800",
     icon: "mdi:water",
+    availability: "Booking Available",
+    slots: "Available today",
   },
   {
     name: "Home Cleaning",
+    slug: "home-cleaning",
     description: "Deep Cleaning & more",
     rating: "4.7",
     bookings: "7k+",
     image:
       "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800",
     icon: "mdi:broom",
+    availability: "Booking Available",
+    slots: "Available today",
   },
   {
     name: "AC Repair",
+    slug: "ac-repair",
     description: "AC Service & Repair",
     rating: "4.8",
     bookings: "6k+",
     image:
-      "https://i.pinimg.com/736x/74/f1/65/74f1650e587498bc315a4ab752e1d559.jpg",
+      "https://i.pinimg.com/736x/86/f3/d0/86f3d07fee23878106713c12362688b8.jpg",
     icon: "mdi:snowflake",
+    availability: "Booking Available",
+    slots: "Available today",
   },
   {
     name: "Carpentry",
+    slug: "carpentry",
     description: "Furniture, Repair & more",
     rating: "4.7",
     bookings: "5k+",
     image:
       "https://images.unsplash.com/photo-1601058268499-e52658b8bb88?w=800",
     icon: "mdi:hammer",
+    availability: "Booking Available",
+    slots: "Available today",
   },
   {
     name: "Cooking Services",
+    slug: "cooking",
     description: "Home Chef & Catering",
     rating: "4.8",
     bookings: "4k+",
     image:
       "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=800",
     icon: "mdi:chef-hat",
+    availability: "Booking Available",
+    slots: "Available today",
   },
   {
     name: "Other Services",
+    slug: "other-services",
     description: "Pest Control, Driver & more",
     rating: "4.6",
     bookings: "3k+",
     image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4XFUuRoGmek4o-LySZGitHU_uMUP7eDibQ5nDYVyAMA&s=10",
+      "https://www.shutterstock.com/image-vector/9-dots-menu-icon-symbol-260nw-2718216465.jpg",
     icon: "mdi:dots-horizontal",
+    availability: "Booking Available",
+    slots: "Available today",
   },
 ];
 
@@ -93,7 +132,7 @@ const Service = () => {
       
 {/* HERO SECTION */}
 <section
-  className="relative min-h-10 w-full border-b border-amber-400/30 bg-cover bg-center bg-no-repeat md:min-h-10"
+  className="relative min-h-10 w-full border-b m-2 border-amber-400/30 bg-cover bg-center bg-no-repeat md:min-h-10"
   style={{
     backgroundImage: `url('${import.meta.env.BASE_URL}Service.png')`,
   }}
@@ -170,104 +209,125 @@ const Service = () => {
 </section>
 
       {/* SERVICES SECTION */}
-      <section className="mx-auto max-w-362.5 px-5 py-10 md:px-10">
+      
+<div className="grid grid-cols-1 gap-5 m-5  sm:grid-cols-2 lg:grid-cols-4">
 
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-2 h-1 w-20 rounded-full bg-amber-400" />
+  {filteredServices.map((service) => (
+    <div
+      key={service.slug}
+      className="group overflow-hidden rounded-2xl border border-amber-400/20 bg-[#1B1B19] transition duration-300 hover:-translate-y-1 hover:border-amber-400"
+    >
 
-          <h2 className="text-3xl font-bold sm:text-4xl">
-           <i> Our Smart Services</i>
-          </h2>
+      {/* CARD IMAGE */}
+      <Link
+        to={
+          service.bookingOptions
+            ? "/salon-booking?mode=salon"
+            : `/booking/${service.slug}`
+        }
+        className="relative block h-44 overflow-hidden"
+      >
+        <img
+          src={service.image}
+          alt={service.name}
+          className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
+        />
 
-          <p className="mt-2 text-gray-400">
-            Choose from a wide range of professional services
-          </p>
+        <div className="absolute inset-0 bg-linear-to-t from-black/70 to-transparent" />
+
+        <div className="absolute bottom-3 left-3 flex h-11 w-11 items-center justify-center rounded-full bg-amber-400 text-2xl text-black">
+          <Icon icon={service.icon} />
+        </div>
+      </Link>
+
+      {/* CARD CONTENT */}
+      <div className="p-4">
+
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="text-lg font-bold">
+            {service.name}
+          </h3>
+
+          <span className="flex items-center gap-1 text-sm text-amber-400">
+            <Icon icon="mdi:star" />
+            {service.rating}
+          </span>
         </div>
 
-        {/* SERVICE CARDS */}
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <p className="mt-2 text-sm text-gray-400">
+          {service.description}
+        </p>
 
-          {filteredServices.map((service, index) => (
-            <div
-              key={index}
-              className="group overflow-hidden rounded-2xl border border-amber-400/20 bg-[#1B1B19] transition duration-300 hover:-translate-y-1 hover:border-amber-400"
-            >
+        <p className="mt-2 text-xs text-gray-400">
+          {service.bookings} bookings
+        </p>
 
-              {/* CARD IMAGE */}
-              <div className="relative h-40 overflow-hidden">
+        {/* BOOKING AVAILABILITY */}
+        <div className="mt-3 flex flex-wrap items-center gap-2">
 
-                <img
-                  src={service.image}
-                  alt={service.name}
-                  className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
+          <span className="flex items-center gap-1 rounded-full bg-green-500/10 px-3 py-1 text-xs font-semibold text-green-400">
+            <Icon icon="mdi:check-circle" />
+            {service.availability}
+          </span>
+
+          <span className="text-xs text-gray-400">
+            {service.slots}
+          </span>
+
+        </div>
+
+        {/* SALON SPECIAL BOOKING */}
+        {service.bookingOptions ? (
+
+          <div className="mt-4 grid grid-cols-2 gap-2">
+
+            {service.bookingOptions.map((option) => (
+              <Link
+                key={option.name}
+                to={option.link}
+                className="flex flex-col items-center justify-center gap-1 rounded-xl border border-amber-400/40 bg-amber-400/10 px-2 py-3 text-center transition hover:bg-amber-400 hover:text-black"
+              >
+                <Icon
+                  icon={option.icon}
+                  className="text-2xl"
                 />
 
-                <div className="absolute inset-0 bg-linear-to-t from-black via-black/20 to-transparent" />
+                <span className="text-xs font-bold">
+                  {option.name}
+                </span>
 
-                <div className="absolute bottom-3 left-3 flex h-11 w-11 items-center justify-center rounded-full bg-amber-400 text-2xl text-black">
-                  <Icon icon={service.icon} />
-                </div>
+                <span className="text-xs">
+                  Book Now →
+                </span>
 
-              </div>
+              </Link>
+            ))}
 
-              {/* CARD CONTENT */}
-              <div className="p-4">
+          </div>
 
-                <h3 className="text-xl font-bold">
-                  {service.name}
-                </h3>
+        ) : (
 
-                <div className="mt-2 flex items-center gap-2 text-sm">
-                  <Icon
-                    icon="mdi:star"
-                    className="text-lg text-amber-400"
-                  />
+          /* OTHER SERVICES */
+          <Link
+            to={`/booking/${service.slug}`}
+            className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-4 py-3 text-sm font-bold text-black transition hover:bg-amber-300"
+          >
+            <Icon icon="mdi:calendar-check" />
+            Book Appointment
+            <Icon icon="mdi:arrow-right" />
+          </Link>
 
-                  <span>{service.rating}</span>
-
-                  <span className="text-gray-400">
-                    ({service.bookings} bookings)
-                  </span>
-                </div>
-
-                <p className="mt-2 text-sm text-gray-400">
-                  {service.description}
-                </p>
-
-                <div className="mt-4 flex items-center justify-between gap-2">
-
-                  <Link
-                    to="/login"
-                    className="flex items-center gap-2 rounded-full bg-amber-400 px-4 py-2 text-sm font-bold text-black transition hover:bg-amber-300"
-                  >
-                    <Icon icon="mdi:calendar-check" />
-                    Book Now
-                    <Icon icon="mdi:arrow-right" />
-                  </Link>
-
-                  <div className="flex items-center gap-1 text-xs font-semibold text-amber-400">
-                    <Icon icon="mdi:home" className="text-lg" />
-                    Home Service 
-                  </div>
-
-                </div>
-              </div>
-
-            </div>
-          ))}
-
-        </div>
-
-        {filteredServices.length === 0 && (
-          <p className="py-12 text-center text-gray-400">
-            No services found. Try another search.
-          </p>
         )}
 
-      </section>
+      </div>
+    </div>
+  ))}
+
+</div>
+
 
       {/* ADD YOUR SERVICES BANNER */}
-      <section className="mx-auto max-w-362.5 px-5 pb-10 md:px-10">
+      <section className="mx-auto max-w-362.5 px-5 m-5 pb-10 md:px-10">
 
         <div className="flex flex-col items-center justify-between gap-6 rounded-3xl border border-amber-400/30 bg-linear-to-r from-[#332309] via-[#A56E0C] to-amber-400 p-6 md:flex-row md:px-10">
 
