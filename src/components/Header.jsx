@@ -52,15 +52,17 @@ const Header = () => {
           </div>
         </div>
 
+        
+       
         <ul className="order-3 flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-[#F5C95D] sm:gap-x-6 lg:order-0 lg:w-auto lg:flex-1 lg:gap-6">
-          <li className="flex items-center gap-1.5"><Icon icon="bi:house-door" width="20" height="20" /><Link to="/home">Home</Link></li>
-          <li className="flex items-center gap-1.5"><Icon icon="bi:gear" width="20" height="20" /><Link to="/service">Services</Link></li>
-          <li className="flex items-center gap-1.5"><Icon icon="bi:briefcase" width="20" height="20" /><Link to="/slots">Slots</Link></li>
-          <li className="flex items-center gap-1.5"><Icon icon="mdi:calendar-check" width="20" height="20" /><Link to="/bookings">Bookings</Link></li>
-          <li className="flex items-center gap-1.5"><Icon icon="mdi:calendar-check" width="20" height="20" /><Link to="/forbusiness">For Business</Link></li>
-          <li className="flex items-center gap-1.5"><Icon icon="bi:person" width="20" height="20" /><Link to="/about">About</Link></li>
-          <li className="flex items-center gap-1.5"><Icon icon="mdi:contact-mail" width="20" height="20" /><Link to="/contact">Contact</Link></li>
-        </ul>
+          <li className="flex items-center gap-1.5"><Link to="/home">Home</Link></li>
+          <li className="flex items-center gap-1.5"><Link to="/service">Services</Link></li>
+          <li className="flex items-center gap-1.5"><Link to="/slots">Slots</Link></li>
+          <li className="flex items-center gap-1.5"><Link to="/bookings">Bookings</Link></li>
+          <li className="flex items-center gap-1.5"><Link to="/forbusiness">For Business</Link></li>
+         
+          </ul>
+          
 
         <div className="flex min-w-60 flex-1 items-center gap-2 rounded-full border border-neutral-700 bg-[#1a1a1a] px-3 py-2 sm:flex-none lg:w-44">
           <Icon icon="bi:geo-alt-fill" width="50" className="text-amber-400 " />

@@ -1,10 +1,40 @@
-import { Icon } from '@iconify/react';
+import { Icon } from '@iconify/react'
+import { Link } from 'react-router-dom'
+
+
 
 const BookingConfirmation = () => {
   return (
     <div>
-    <div className='flex w-full items-center justify-center p-3 sm:p-5'>
-   <div className="relative inline-flex p-6">
+    <div>
+        <div>
+      <div className="flex items-end justify-end gap-3 sm:gap-5    px-4 py-2.5 ">
+
+    <Link
+      to="/about"
+      className="flex items-center gap-1.5 text-sm sm:text-base font-semibold text-amber-500 transition-all duration-300 hover:text-amber-100"
+    >
+     
+      About
+    </Link>
+
+    <span className="h-5 w-px bg-amber-500/50"></span>
+
+    <Link
+      to="/contact"
+      className="flex items-center gap-1.5 text-sm sm:text-base font-semibold text-amber-500 transition-all duration-300 hover:text-amber-100"
+    >
+      
+      Contact
+    </Link>
+
+  </div>
+  </div>
+    
+        
+        <div className='flex justify-center items-center'>
+
+    <div className="relative inline-flex p-6">
       {/* Left Side Yellow Rays / Sparkles */}
       <span className="absolute left-1 top-2 w-2 h-0.5 bg-amber-400 rotate-45 rounded-full"></span>
       <span className="absolute left-0 top-1/2 -translate-y-1/2 w-2.5 h-0.5 bg-amber-400 rounded-full"></span>
@@ -20,7 +50,8 @@ const BookingConfirmation = () => {
         <Icon icon="heroicons:check-circle-20-solid" />
         </div>
         </div>
-      </div>
+        </div>
+        </div>
       
       <div className='flex flex-col text-center items-center'>
         <div >
