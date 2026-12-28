@@ -11,15 +11,14 @@ import Login from "./components/Pages/Login";
 import Register from "./components/Pages/Register";
 import ForBusiness from "./components/ForBusiness";
 import Others from "./Others";
-import SalonBookings from "./SalonBookings";
 
 import MechanicBooking from "./components/Pages/Booking/MechanicBooking";
 import Electrician from "./components/Pages/Booking/Electrician";
 import HomeCleaning from "./components/Pages/Booking/HomeCleaning";
 import Carpentry from "./components/Pages/Booking/Carpenter";
 import Cooking from "./components/Pages/Booking/Cooking";
-
-
+import SalonBookings from "./components/Pages/Booking/SalonBookings";
+import TeacherBooking from "./components/Pages/Booking/TeacherBooking";
 
 
 const App = () => {
@@ -38,15 +37,14 @@ const App = () => {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/forbusiness" element={<ForBusiness />} />
-          <Route path="/salonbookings" element={<SalonBookings />} />
+          <Route path="/salon-booking" element={<SalonBookings />} />
           <Route path="/others" element={<Others />} />
           <Route path="/mechanic-booking" element={<MechanicBooking />} />
           <Route path="/electrician" element={<Electrician />} />
           <Route path="/home-cleaning" element={<HomeCleaning />} />
           <Route path="/carpentry" element={<Carpentry />} />
           <Route path="/cooking" element={<Cooking />} />
-
-         
+          <Route path="/teacher-booking" element={<TeacherBooking />} />
         </Routes>
       </main>
       <Footer />

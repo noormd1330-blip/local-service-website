@@ -3,20 +3,32 @@ import { Icon } from "@iconify/react";
 import { Link } from "react-router-dom";
 
 const services = [
-  {
-    name: "Salon & Beauty",
-    slug: "salon",
-    description: "Haircut, Facial, Makeup & more",
-    rating: "4.8",
+  
+{
+  name: "Salon & Hairstyles",
+  slug: "salon",
+  description: "Haircut, Facial, Makeup & more",
+  rating: "4.8",
+  bookings: "12k+",
+  image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800",
+  icon: "mdi:content-cut",
+  availability: "Booking Available",
+  slots: "4 slots available",
 
-    bookings: "12k+",
-    image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800",
-    icon: "mdi:content-cut",
+  bookingOptions: [
+    {
+      name: "Book at Home",
+      link: "/salon-booking?mode=home",
+      icon: "mdi:home-heart",
+    },
+    {
+      name: "Visit Salon",
+      link: "/salon-booking?mode=salon",
+      icon: "mdi:store",
+    },
+  ],
+},
 
-    availability: "Booking Available",
-    slots: "4 slots available",
-    Link: "/SalonBookings",
-  },
   {
     name: "Electrician",
     slug: "electrician",
@@ -243,33 +255,44 @@ const Service = () => {
               </div>
 
               {/* SALON SPECIAL BOOKING */}
-              {service.bookingOptions ? (
-                <div className="mt-4 grid grid-cols-2 gap-2">
-                  {service.bookingOptions.map((option) => (
-                    <Link
-                      key={option.name}
-                      to={option.link}
-                      className="flex flex-col items-center justify-center gap-1 rounded-xl border border-amber-400/40 bg-amber-400/10 px-2 py-3 text-center transition hover:bg-amber-400 hover:text-black"
-                    >
-                      <Icon icon={option.icon} className="text-2xl" />
+             
+{/* SALON SPECIAL BOOKING */}
 
-                      <span className="text-xs font-bold">{option.name}</span>
+{service.bookingOptions ? (
+  <div className="mt-4 grid grid-cols-2 gap-2">
 
-                      <span className="text-xs">Book Now →</span>
-                    </Link>
-                  ))}
-                </div>
-              ) : (
-                /* OTHER SERVICES */
-                <Link
-                  to={service.Link}
-                  className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-4 py-3 text-sm font-bold text-black"
-                >
-                  <Icon icon="mdi:calendar-check" />
-                  Book Appointment
-                  <Icon icon="mdi:arrow-right" />
-                </Link>
-              )}
+    {service.bookingOptions.map((option) => (
+      <Link
+        key={option.name}
+        to={option.link}
+        className="flex flex-col items-center justify-center gap-1 rounded-xl border border-amber-400/40 bg-amber-400/10 px-2 py-3 text-center transition hover:bg-amber-400 hover:text-black"
+      >
+        <Icon icon={option.icon} className="text-2xl" />
+
+        <span className="text-xs font-bold">
+          {option.name}
+        </span>
+
+        <span className="text-xs">
+          Book Now →
+        </span>
+      </Link>
+    ))}
+
+  </div>
+) : (
+
+  <Link
+    to={service.Link}
+    className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-4 py-3 text-sm font-bold text-black"
+  >
+    <Icon icon="mdi:calendar-check" />
+    Book Appointment
+    <Icon icon="mdi:arrow-right" />
+  </Link>
+
+)}
+
             </div>
           </div>
         ))}
