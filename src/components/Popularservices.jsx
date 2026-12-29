@@ -1,70 +1,63 @@
+
 import { Link } from "react-router-dom";
 import { Icon } from "@iconify/react";
 
 const Popularservices = () => {
   const Cards = [
     {
-      images:
-        "https://media.istockphoto.com/id/830421324/photo/young-man-in-barbershop-hair-care-service-concept.jpg?s=1024x1024&w=is&k=20&c=IdOH65CP6vHnPGYr7DFLolGA-LFDfaszcqZU9-0lFpI=",
+      images: "https://media.istockphoto.com/id/830421324/photo/young-man-in-barbershop-hair-care-service-concept.jpg?s=1024x1024&w=is&k=20&c=IdOH65CP6vHnPGYr7DFLolGA-LFDfaszcqZU9-0lFpI=",
       Heading: "Salon",
       Span: "Professional haircuts and grooming at home or salon.",
       link: "/salon-booking?mode=salon",
       icon: "mdi:content-cut",
     },
     {
-      images:
-        "https://images.pexels.com/photos/7079148/pexels-photo-7079148.jpeg",
+      images: "https://images.pexels.com/photos/7079148/pexels-photo-7079148.jpeg",
       Heading: "Home Tutor",
       Span: "Find expert teachers for home and coaching classes.",
-      link: "/booking/home-tutor",
+      link: "/teacher-booking",
       icon: "mdi:school-outline",
     },
     {
-      images:
-        "https://i.pinimg.com/736x/77/32/d2/7732d2cb10063b3b10b93be05364320f.jpg",
+      images: "https://i.pinimg.com/736x/77/32/d2/7732d2cb10063b3b10b93be05364320f.jpg",
       Heading: "Repair",
       Span: "AC, electrical and plumbing services at your doorstep.",
-      link: "/booking/repair",
+      link: "/electrician",
       icon: "mdi:tools",
     },
     {
-      images:
-        "https://images.pexels.com/photos/8136891/pexels-photo-8136891.jpeg",
+      images: "https://images.pexels.com/photos/8136891/pexels-photo-8136891.jpeg",
       Heading: "Home Chef",
       Span: "Enjoy delicious homemade food by expert chefs.",
-      link: "/booking/cooking",
+      link: "/cooking",
       icon: "mdi:chef-hat",
     },
     {
-      images:
-        "https://i.pinimg.com/736x/dc/2c/f0/dc2cf09529bb2a0da9d44f6661bd794a.jpg",
+      images: "https://i.pinimg.com/736x/dc/2c/f0/dc2cf09529bb2a0da9d44f6661bd794a.jpg",
       Heading: "Maid",
       Span: "Trusted helpers for cleaning and household work.",
-      link: "/booking/maid",
+      link: "/home-cleaning",
       icon: "mdi:broom",
     },
     {
-      images:
-        "https://i.pinimg.com/1200x/b2/07/77/b2077710d098f2da7015607e8be208eb.jpg",
+      images: "https://i.pinimg.com/1200x/b2/07/77/b2077710d098f2da7015607e8be208eb.jpg",
       Heading: "Beauty Parlour",
       Span: "Beauty treatments and professional care at home.",
-      link: "/booking/beauty-parlour",
+      link: "/salon-booking?mode=home",
       icon: "mdi:face-woman-shimmer",
     },
     {
-      images:
-        "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=800",
+      images: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=800",
       Heading: "Mechanic",
       Span: "Reliable bike and car repair services near you.",
-      link: "/booking/mechanic",
+      link: "/mechanic-booking",
       icon: "mdi:car-wrench",
     },
     {
-      images:
-        "https://i.pinimg.com/1200x/7c/02/d6/7c02d6fd64b9bfe2ebfd8460d421d11e.jpg",
+      images: "https://i.pinimg.com/1200x/7c/02/d6/7c02d6fd64b9bfe2ebfd8460d421d11e.jpg",
       Heading: "Others",
       Span: "Discover more professional services in your area.",
-      link: "/others",
+      link: "/Others",
       icon: "mdi:dots-grid",
     },
   ];
@@ -72,7 +65,6 @@ const Popularservices = () => {
   return (
     <section className="mx-auto my-12 w-full max-w-screen-2xl bg-white px-4 py-8 sm:px-8 lg:px-12">
 
-      {/* Heading */}
       <div className="mb-10">
         <span className="mb-3 inline-block rounded-full bg-amber-100 px-4 py-2 text-sm font-bold text-amber-700">
           EXPLORE OUR SERVICES
@@ -87,7 +79,6 @@ const Popularservices = () => {
         </p>
       </div>
 
-      {/* Cards */}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
 
         {Cards.map((items, i) => (
@@ -95,7 +86,6 @@ const Popularservices = () => {
             key={i}
             className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-amber-400 hover:shadow-xl"
           >
-            {/* Image */}
             <div className="relative h-82 overflow-hidden bg-gray-100">
               <img
                 src={items.images}
@@ -108,7 +98,6 @@ const Popularservices = () => {
               </div>
             </div>
 
-            {/* Content */}
             <div className="flex flex-col p-5">
               <h2 className="text-xl font-bold text-gray-900">
                 {items.Heading}
