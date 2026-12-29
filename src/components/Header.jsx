@@ -57,9 +57,9 @@ const Header = () => {
         <ul className="order-3 flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-[#F5C95D] sm:gap-x-6 lg:order-0 lg:w-auto lg:flex-1 lg:gap-6">
           <li className="flex items-center gap-1.5"><Link to="/home">Home</Link></li>
           <li className="flex items-center gap-1.5"><Link to="/service">Services</Link></li>
-          <li className="flex items-center gap-1.5"><Link to="/slots">Slots</Link></li>
-          <li className="flex items-center gap-1.5"><Link to="/bookings">Bookings</Link></li>
           <li className="flex items-center gap-1.5"><Link to="/forbusiness">For Business</Link></li>
+          <li className="flex items-center gap-1.5"><Link to="/about">About</Link></li>
+          <li className="flex items-center gap-1.5"><Link to="/contact">Contact</Link></li>
          
           </ul>
           

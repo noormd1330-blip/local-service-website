@@ -91,7 +91,7 @@ const About = () => {
               </Link>
 
               <Link
-                to="/forbusiness"
+                to="/register"
                 className="inline-flex items-center gap-2 rounded-full border border-amber-400/70 px-6 py-3 font-semibold text-white transition hover:bg-amber-400 hover:text-black"
               >
                 Join Sonext

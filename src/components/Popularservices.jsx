@@ -1,91 +1,136 @@
+import { Link } from "react-router-dom";
+import { Icon } from "@iconify/react";
+
 const Popularservices = () => {
   const Cards = [
     {
       images:
         "https://media.istockphoto.com/id/830421324/photo/young-man-in-barbershop-hair-care-service-concept.jpg?s=1024x1024&w=is&k=20&c=IdOH65CP6vHnPGYr7DFLolGA-LFDfaszcqZU9-0lFpI=",
       Heading: "Salon",
-      Span: "Badhiya Hair Cut Apke Ghar pe bhi aur booking bhi kar sakte ho professionals ko",
+      Span: "Professional haircuts and grooming at home or salon.",
+      link: "/salon-booking?mode=salon",
+      icon: "mdi:content-cut",
     },
     {
       images:
         "https://images.pexels.com/photos/7079148/pexels-photo-7079148.jpeg",
       Heading: "Home Tutor",
-      Span: "Ghar baithe expert teachers",
+      Span: "Find expert teachers for home and coaching classes.",
+      link: "/booking/home-tutor",
+      icon: "mdi:school-outline",
     },
     {
       images:
         "https://i.pinimg.com/736x/77/32/d2/7732d2cb10063b3b10b93be05364320f.jpg",
       Heading: "Repair",
-      Span: "AC, Bijli, Plumber - 24/7",
+      Span: "AC, electrical and plumbing services at your doorstep.",
+      link: "/booking/repair",
+      icon: "mdi:tools",
     },
     {
       images:
         "https://images.pexels.com/photos/8136891/pexels-photo-8136891.jpeg",
       Heading: "Home Chef",
-      Span: "Ghar jaisa tasty khana be Healthy",
+      Span: "Enjoy delicious homemade food by expert chefs.",
+      link: "/booking/cooking",
+      icon: "mdi:chef-hat",
     },
     {
       images:
         "https://i.pinimg.com/736x/dc/2c/f0/dc2cf09529bb2a0da9d44f6661bd794a.jpg",
       Heading: "Maid",
-      Span: "Bharosemand safai help",
+      Span: "Trusted helpers for cleaning and household work.",
+      link: "/booking/maid",
+      icon: "mdi:broom",
     },
     {
       images:
         "https://i.pinimg.com/1200x/b2/07/77/b2077710d098f2da7015607e8be208eb.jpg",
       Heading: "Beauty Parlour",
-      Span: "Salon ab ghar par",
+      Span: "Beauty treatments and professional care at home.",
+      link: "/booking/beauty-parlour",
+      icon: "mdi:face-woman-shimmer",
     },
     {
       images:
-        "https://i.pinimg.com/1200x/aa/b6/7e/aab67ee22f84fa401e100ce50d26b00b.jpg",
-      Heading: "Store",
-      Span: "Ration aur daily needs",
+        "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=800",
+      Heading: "Mechanic",
+      Span: "Reliable bike and car repair services near you.",
+      link: "/booking/mechanic",
+      icon: "mdi:car-wrench",
     },
     {
       images:
         "https://i.pinimg.com/1200x/7c/02/d6/7c02d6fd64b9bfe2ebfd8460d421d11e.jpg",
       Heading: "Others",
-      Span: "Har choti-badi service",
+      Span: "Discover more professional services in your area.",
+      link: "/others",
+      icon: "mdi:dots-grid",
     },
   ];
+
   return (
-    <div className="mx-auto my-8 h-auto w-full max-w-screen-2xl border border-amber-400 bg-[#FFFFFF] sm:my-10">
-      <div className="m-5 sm:m-8 lg:m-10">
-        <h1 className="text-3xl font-bold italic text-amber-400 sm:text-4xl">
-          Popular Services
+    <section className="mx-auto my-12 w-full max-w-screen-2xl bg-white px-4 py-8 sm:px-8 lg:px-12">
+
+      {/* Heading */}
+      <div className="mb-10">
+        <span className="mb-3 inline-block rounded-full bg-amber-100 px-4 py-2 text-sm font-bold text-amber-700">
+          EXPLORE OUR SERVICES
+        </span>
+
+        <h1 className="text-3xl font-extrabold text-gray-900 sm:text-4xl lg:text-5xl">
+          Popular <span className="text-amber-500">Services</span>
         </h1>
-        <p className="text-lg font-semibold italic text-gray-500 sm:text-xl lg:text-2xl">
-          Apne Zaroorat K Hisab Se Category Choose Karein
+
+        <p className="mt-3 text-base text-gray-500 sm:text-lg">
+          Apni zaroorat ke hisaab se best service choose karein.
         </p>
       </div>
-      <div className="m-4 grid grid-cols-1 items-stretch justify-center gap-4 sm:m-6 sm:grid-cols-2 sm:gap-5 lg:m-8 lg:grid-cols-4 lg:gap-6">
-        {Cards.map((items, i) => {
-          return (
-            <div
-              key={i}
-              className="flex flex-col items-center overflow-hidden rounded-2xl border border-amber-400 p-4 sm:p-5 lg:p-6"
-            >
+
+      {/* Cards */}
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+        {Cards.map((items, i) => (
+          <div
+            key={i}
+            className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-amber-400 hover:shadow-xl"
+          >
+            {/* Image */}
+            <div className="relative h-82 overflow-hidden bg-gray-100">
               <img
                 src={items.images}
-                className=" ease-out hover:scale-125 hover:-translate-y-1
-                         transition-transform duration-500 h-48 w-full cursor-pointer rounded-3xl object-contain active:scale-110 sm:h-56 lg:h-64"
-                          alt="all Cards Images"
+                alt={items.Heading}
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
-              <h1 className="p-3 text-xl font-semibold sm:text-2xl">
-                {items.Heading}
-              </h1>
-              <span className="text-center text-base font-semibold text-gray-500 sm:text-lg">
-                {items.Span}
-              </span>
-              <button className="m-4 cursor-pointer rounded-full bg-amber-400 px-6 py-2 font-bold text-black active:scale-95 sm:m-5">
-                Booking Now
-              </button>
+
+              <div className="absolute left-3 top-3 rounded-full bg-white p-3 text-amber-500 shadow-md">
+                <Icon icon={items.icon} width="24" />
+              </div>
             </div>
-          );
-        })}
+
+            {/* Content */}
+            <div className="flex flex-col p-5">
+              <h2 className="text-xl font-bold text-gray-900">
+                {items.Heading}
+              </h2>
+
+              <p className="mt-2 min-h-13 text-sm leading-6 text-gray-500">
+                {items.Span}
+              </p>
+
+              <Link
+                to={items.link}
+                className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-4 py-3 font-bold text-black transition-all duration-300 hover:bg-black hover:text-amber-400 active:scale-95"
+              >
+                Book Now
+                <Icon icon="mdi:arrow-right" width="20" />
+              </Link>
+            </div>
+          </div>
+        ))}
+
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -69,14 +69,14 @@ function HomeCleaning() {
             </label>
 
             <label className="block text-sm text-gray-300">
-              Home size
+              Home type
               <select
                 required
                 defaultValue=""
                 className="mt-2 w-full rounded-lg border border-white/10 bg-[#111210] px-4 py-3 text-white outline-none focus:border-amber-400"
               >
                 <option value="" disabled>
-                  Select home size
+                  Select home type
                 </option>
                 <option>1 BHK</option>
                 <option>2 BHK</option>

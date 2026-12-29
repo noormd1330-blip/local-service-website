@@ -1,5 +1,6 @@
 
-import ProfessionalRegistration from "../ProfessionalRegistration";
+import ProfessionalRegistration from "../Registration";
+
 const Register = () => {
   return (
       <div className="mx-auto flex w-full items-center justify-center px-3 py-5 sm:px-5">

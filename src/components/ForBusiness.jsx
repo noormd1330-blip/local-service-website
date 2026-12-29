@@ -350,7 +350,7 @@ const ServiceRadius = () => {
         <input
           type="range"
           min="1"
-          max="100"
+          max="40"
           value={radius}
           onChange={(e) => setRadius(Number(e.target.value))}
           className="h-2 w-full cursor-pointer accent-amber-400"
