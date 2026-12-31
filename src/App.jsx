@@ -11,7 +11,7 @@ import Contact from "./components/Pages/Contact";
 import Login from "./components/Pages/Login";
 import Register from "./components/Pages/Register";
 import ForBusiness from "./components/ForBusiness";
-import Others from "./Others";
+
 
 import MechanicBooking from "./components/Pages/Booking/MechanicBooking";
 import Electrician from "./components/Pages/Booking/Electrician";
@@ -43,7 +43,8 @@ const App = () => {
           />
           <Route path="/forbusiness" element={<ForBusiness />} />
           <Route path="/salon-booking" element={<SalonBookings />} />
-          <Route path="/others" element={<Others />} />
+          
+         
           <Route path="/mechanic-booking" element={<MechanicBooking />} />
           <Route path="/electrician" element={<Electrician />} />
           <Route path="/home-cleaning" element={<HomeCleaning />} />

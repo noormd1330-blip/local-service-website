@@ -1,8 +1,9 @@
 
 
 import Herosection from "../Herosection";
+import Others from "../Others";
 import Popularservices from "../Popularservices";
-import Professional from "../Professional";
+
 import Whysonext from "../Whysonext";
 
 
@@ -12,7 +13,8 @@ const Home = () => {
     <>
      <Herosection />
       <Popularservices />
-      <Professional />
+      <Others />
+  
       <Whysonext />
       
      
