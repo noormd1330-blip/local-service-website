@@ -108,7 +108,7 @@ const services = [
     name: "Other Services",
     slug: "other-services",
     description: "Pest Control, Driver & more",
-    Link: "/Others",
+    Link: "/masonry",
     rating: "4.6",
     bookings: "3k+",
     image:

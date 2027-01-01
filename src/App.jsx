@@ -20,6 +20,7 @@ import Carpentry from "./components/Pages/Booking/Carpenter";
 import Cooking from "./components/Pages/Booking/Cooking";
 import SalonBookings from "./components/Pages/Booking/SalonBookings";
 import TeacherBooking from "./components/Pages/Booking/TeacherBooking";
+import Masonry from "./components/Pages/Booking/Masonry";
 
 const App = () => {
   return (
@@ -51,6 +52,7 @@ const App = () => {
           <Route path="/carpentry" element={<Carpentry />} />
           <Route path="/cooking" element={<Cooking />} />
           <Route path="/teacher-booking" element={<TeacherBooking />} />
+          <Route path="/masonry" element={<Masonry />} />
         </Routes>
       </main>
       <Footer />
