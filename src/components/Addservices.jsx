@@ -105,14 +105,14 @@ const services = [
     slots: "Available today",
   },
   {
-    name: "Other Services",
-    slug: "other-services",
-    description: "Pest Control, Driver & more",
+    name: "Masonry Services",
+    slug: "masonry-services",
+    description: "Professional masonry services for brickwork, wall construction, plastering, repairs, and home renovation...",
     Link: "/masonry",
     rating: "4.6",
     bookings: "3k+",
     image:
-      "https://www.shutterstock.com/image-vector/9-dots-menu-icon-symbol-260nw-2718216465.jpg",
+      "https://media.istockphoto.com/id/2159239812/photo/group-of-construction-workers-smiling-at-a-building-site.jpg?s=612x612&w=0&k=20&c=VtS6zFf6q_mRxPqrZcsTRZhJLnod_MlAMCd_4W9guEk=",
     icon: "mdi:dots-horizontal",
     availability: "Booking Available",
     slots: "Available today",
